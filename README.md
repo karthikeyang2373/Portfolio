@@ -18,3 +18,12 @@ The About section uses the supplied Google Drive image. Set that file's General 
 
 ## Customization
 Edit the content and project URLs in `index.html`, styles in `style.css`, and the Three.js scene in `script.js`.
+
+
+## Automatic Google Drive certificates
+The Certificates section reads files from the shared folder ID configured in `script.js`. To enable it:
+1. Make the certificate folder accessible to **Anyone with the link — Viewer** (only share certificates you are comfortable making public).
+2. In Google Cloud Console, create a project, enable **Google Drive API**, and create an API key.
+3. Restrict the key to **Google Drive API** and to your Netlify site's HTTP referrer(s).
+4. Replace `PASTE_YOUR_RESTRICTED_GOOGLE_DRIVE_API_KEY_HERE` in `script.js` with that key.
+5. Commit and push. New image/PDF files placed directly inside the folder appear in the gallery after refresh; nested subfolders are not scanned.
